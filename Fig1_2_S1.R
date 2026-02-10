@@ -25,10 +25,13 @@ require(genefilter)
 require(Biobase)
 require(IHW)
 require(ggvenn)
+require(svglite)
+require(rsvg)
 require(Cairo)
 
 rootdir <- "./"
-wrkdir <- paste0(rootdir, "/Fig1")
+wrkdir <- paste0(rootdir, "/Fig1_2_S1")
+dir.create(wrkdir, showWarnings = FALSE, recursive = TRUE)
 setwd(wrkdir)
 
 source(file.path(rootdir, "fun.R"))
@@ -38,8 +41,8 @@ saved_seeds <- readRDS("random_seeds.rds")
 set.seed(saved_seeds)
 
 #Read in inputs
-metaData.raw <- fread(file="Girish_Saliva.metaData.raw_241111.tsv")
-counttable.raw <- fread(file="Girish_Saliva.counttable.raw_241111.tsv")
+metaData.raw <- fread(file="Girish.metaData.raw_241111.tsv")
+counttable.raw <- fread(file="Girish.counttable.raw_241111.tsv")
 
 load("msigdb.v2025.1.all.RData") #hallmark categories: Hallmark, C2, C3, C5, C6, C7, C8
 msigdb_cat.df <- fread("msigdb_v2025.1.Hs_genesets_categories.tsv")
@@ -795,8 +798,8 @@ final_pca_plt <- ggplot(pcaData1, aes(PC1, PC2, color=ISEESCORE, shape = GROUP))
         axis.ticks.y = element_line(colour = "black", size = 0.1),
         axis.line = element_line(colour = "black", size = 0.1))
 
-ggsave("Girish_Saliva_EoE_PCA_samples_tissue_250820.svg", final_pca_plt, height = 3, width = 3.4, device = svglite)
-rsvg::rsvg_pdf("Girish_Saliva_EoE_PCA_samples_tissue_250820.svg", "Girish_Saliva_EoE_PCA_samples_tissue_250820.pdf")
+ggsave("Girish_EoE_PCA_samples_tissue_250820.svg", final_pca_plt, height = 3, width = 3.4, device = svglite)
+rsvg::rsvg_pdf("Girish_EoE_PCA_samples_tissue_250820.svg", "Girish_EoE_PCA_samples_tissue_250820.pdf")
 
 
 #ISEESCORE
@@ -955,7 +958,7 @@ isee.de.genes.exp.map <- Heatmap(as.matrix(tmp.exp),
 
 draw(isee.de.genes.exp.map, merge_legend = TRUE, heatmap_legend_side = "right", annotation_legend_side = "right")
 
-CairoPDF(file=paste("Girish_Saliva", "DEgenes", "isee", tstamp, "pdf", sep = "."), width = 3, height = 4, pointsize = 8, onefile=T)
+CairoPDF(file=paste("Girish", "DEgenes", "isee", tstamp, "pdf", sep = "."), width = 3, height = 4, pointsize = 8, onefile=T)
 draw(isee.de.genes.exp.map, merge_legend = TRUE, heatmap_legend_side = "right", annotation_legend_side = "right")
 dev.off()
 
@@ -1244,8 +1247,8 @@ gobp_all.plt <- enrichplot::dotplot(all_fe_go.simp, title= "GO: Biological Proce
         axis.ticks.y = element_line(colour = "black", size = 0.01),
         axis.line = element_line(colour = "black", size = 0.1))
 
-ggsave(paste("Girish_Saliva", "enrichment", "all_comparison", "GOBP", "fdr0.05.svg", sep = "."), gobp_all.plt, height = 4.5, width = 3, device = svglite)
-rsvg::rsvg_pdf(paste("Girish_Saliva", "enrichment", "all_comparison", "GOBP", "fdr0.05.svg", sep = "."), paste("Girish_Saliva", "enrichment", "all_comparison", "GOBP", "fdr0.05.pdf", sep = "."))
+ggsave(paste("Girish", "enrichment", "all_comparison", "GOBP", "fdr0.05.svg", sep = "."), gobp_all.plt, height = 4.5, width = 3, device = svglite)
+rsvg::rsvg_pdf(paste("Girish", "enrichment", "all_comparison", "GOBP", "fdr0.05.svg", sep = "."), paste("Girish", "enrichment", "all_comparison", "GOBP", "fdr0.05.pdf", sep = "."))
 
 
 #######################Fig. S1D#################################################
@@ -1288,8 +1291,8 @@ final_react.plt <- enrichplot::dotplot(all_fe_reactome.selected, title= "Reactom
         axis.ticks.y = element_line(colour = "black", size = 0.01),
         axis.line = element_line(colour = "black", size = 0.1))
 
-ggsave(paste("Girish_Saliva", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.svg", sep = "."), final_react.plt, device = svglite, width = 4, height = 3, units = "in")
-rsvg::rsvg_pdf(paste("Girish_Saliva", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.svg", sep = "."), paste("Girish_Saliva", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.pdf", sep = "."))
+ggsave(paste("Girish", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.svg", sep = "."), final_react.plt, device = svglite, width = 4, height = 3, units = "in")
+rsvg::rsvg_pdf(paste("Girish", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.svg", sep = "."), paste("Girish", "enrichment", "all_comparison", "Reactome", tstamp, "fdr0.05.selected.pdf", sep = "."))
 
 
 #######################Fig. 2D##################################################
@@ -1340,8 +1343,8 @@ isee_only_go.plt <- enrichplot::dotplot(isee_go, title= "GO", font.size = 8, sho
         axis.ticks.y = element_line(colour = "black", size = 0.01),
         axis.line = element_line(colour = "black", size = 0.1))
 
-ggsave(paste("Girish_Saliva", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.svg", sep = "."), final_react.plt, device = svglite, width = 3, height = 2, units = "in")
-rsvg::rsvg_pdf(paste("Girish_Saliva", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.svg", sep = "."), paste("Girish_Saliva", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.pdf", sep = "."))
+ggsave(paste("Girish", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.svg", sep = "."), final_react.plt, device = svglite, width = 3, height = 2, units = "in")
+rsvg::rsvg_pdf(paste("Girish", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.svg", sep = "."), paste("Girish", "enrichment", "ISEESCORE_only", "GOBP", "fdr0.05.pdf", sep = "."))
 
 
 #######################Fig. 2E##################################################
@@ -1768,7 +1771,7 @@ pca_plt1.peds <- plotPCA(vsd.vali.peds, intgroup=c("Dataset"), returnData=F)
 pca_plt3.peds <- plotPCA(vsd.vali.peds, intgroup=c("AgeGroup"), returnData=F)
 pca_plt4.peds <- plotPCA(vsd.vali.peds, intgroup=c("DiseaseStatus"), returnData=F)
 
-pdf("Girish_Saliva_PCA_peds_v2_241111.pdf", width = 9, height = 9, pointsize = 1, onefile=T)
+pdf("Girish_PCA_peds_v2_241111.pdf", width = 9, height = 9, pointsize = 1, onefile=T)
 (pca_plt1) /
   (pca_plt3 | pca_plt4)
 dev.off()
